@@ -2117,7 +2117,7 @@ function Get-AGMRole ([string]$id,[string]$filtervalue,[string]$keyword,[switch]
 
 
 #session
-function Get-AGMSession  ([String]$sessionid)
+function Get-AGMSession ([String]$sessionid)
 {
     <#
     .SYNOPSIS
@@ -2125,32 +2125,25 @@ function Get-AGMSession  ([String]$sessionid)
 
     .EXAMPLE
     Get-AGMSession
-    Will display the current session ID
-
-    .EXAMPLE
-    Get-AGMSession -sessionid "8b3cf06-c16c-42c9-b518-09c1e6874f65"
-    Will display details about the specified session ID
+    Will display the current session details
 
     .DESCRIPTION
-    A function to display the session ID details.   A session ID is created when you run Connect-AGM and destroyed when you run Disconnect-AGM
+    A function to display the current session details. A session is created when you run Connect-AGM and destroyed when you run Disconnect-AGM.
+    Querying an arbitrary session ID is not supported; Get-AGMSession queries the active session via /session/current.
     
     #>
 
-
-
-    if ((!($sessionid)) -and (!($agmsessionid)))
+    if (!($agmsessionid))
     {
-        Write-Host "Please specify a session ID or run Connect-AGM to generate one"
-        break    
+        Get-AGMErrorMessage -messagetoprint "Not logged in or session expired. Please login using Connect-AGM"
+        return
     }
-    if ($sessionid)
+    if ($sessionid -and ($sessionid -ne $agmsessionid))
     {
-        Get-AGMAPIData -endpoint /session/$sessionid
+        Get-AGMErrorMessage -messagetoprint "Querying a specific session ID is not supported. Run Get-AGMSession without -sessionid to display the current session."
+        return
     }
-    else
-    {
-        Get-AGMAPIData -endpoint /session/$agmsessionid
-    }
+    Get-AGMAPIData -endpoint /session/current
 }
 
 function Get-AGMPermissions  

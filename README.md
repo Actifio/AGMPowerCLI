@@ -379,6 +379,9 @@ Once you are finished, make sure to disconnect (logout).   If you are running ma
 ```
 Disconnect-AGM
 ```
+
+> **Note (`Get-AGMSession`):** `Get-AGMSession` queries the active session via `GET /actifio/session/current`. Querying an arbitrary `-sessionid` is not supported, and on Google Cloud Backup and DR Management Consoles from the January 2027 release onward, `GET /actifio/session/{session_id}` is retired (use `AGMPowerCLI` `0.0.0.68` or later).
+
 # What else do I need to know?
 
 ##  Time Zone handling

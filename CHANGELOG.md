@@ -1,4 +1,7 @@
 # Change log
+## AGMPowerCLI 0.0.0.68
+* Update Get-AGMSession to use `/session/current` and restrict `-sessionid` to the active session.
+
 ## AGMPowerCLI 0.0.0.67
 * Remove nfsoption field from the payload during hostupdate.
 

@@ -228,6 +228,9 @@ authconfig : @{method=DATABASE}
 region     : asia-southeast1
 
 ```
+
+> **Note:** On Backup and DR Management Consoles (January 2027 release and later), `GET /actifio/session/{session_id}` is retired. Update to `AGMPowerCLI` `0.0.0.68` or later so `Get-AGMSession` uses `GET /actifio/session/current` (requires the `backupdr.managementServers.access` IAM permission). Querying an arbitrary `-sessionid` is no longer supported.
+
 ### Can I use this Service Account to login to the Management Console Web GUI?
 
 No you cannot. A service account cannot be used to login to a Web Browser to authorize Console access
